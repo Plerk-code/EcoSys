@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSys | PMO Platform — Government Pitch Deck</title>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --gold: #f59e0b;
+    --gold-light: #fbbf24;
+    --slate: #334155;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --text-muted: #94a3b8;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --warn: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #000;
+    overflow: hidden;
+  }
+
+  /* ── Slide Container ─────────────────────────────────── */
+  .deck {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── Nav Controls ────────────────────────────────────── */
+  .nav {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1000;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 10px 20px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: background 0.2s;
+  }
+  .nav button:hover { background: rgba(255,255,255,0.15); }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  .slide-counter {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    min-width: 80px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--teal-light);
+    width: 18px;
+    border-radius: 3px;
+  }
+
+  /* ── Common Slide Layouts ────────────────────────────── */
+  .slide-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+  }
+
+  .slide-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
+
+  h1.deck-title {
+    font-size: clamp(26px, 2.8vw, 38px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  h2.slide-heading {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  /* Smaller heading inside screenshot slide panels */
+  .ss-left h2.slide-heading {
+    font-size: clamp(20px, 1.9vw, 28px);
+    margin-bottom: 10px;
+  }
+  h3.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  p.lead {
+    font-size: clamp(13px, 1.2vw, 16px);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+    max-width: 700px;
+    margin-bottom: 0;
+  }
+  p.body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .accent { color: var(--teal-light); }
+  .gold { color: var(--gold); }
+  .divider {
+    width: 60px; height: 4px;
+    background: var(--teal);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  /* ── SLIDE 1: Title ──────────────────────────────────── */
+  .s1-bg {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2844 40%, #0d3a3a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .s1-bg::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(13,148,136,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .s1-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .s1-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    padding: 40px 80px;
+  }
+  /* Combined NMB + EcoSys brand row */
+  .s1-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    width: fit-content;
+  }
+  .s1-nmb-crest {
+    height: 52px;
+    width: auto;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+  }
+  .s1-brand-sep {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.15);
+  }
+  .s1-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+  }
+  .s1-logo-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+  }
+  .s1-logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .s1-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-teal { background: rgba(13,148,136,0.2); color: var(--teal-light); border: 1px solid rgba(13,148,136,0.3); }
+  .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold-light); border: 1px solid rgba(245,158,11,0.25); }
+  .badge-white { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.15); }
+  .s1-screenshot {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.4s ease;
+    max-height: calc(100vh - 80px);
+    align-self: center;
+  }
+  .s1-screenshot:hover { transform: perspective(1200px) rotateY(-4deg) rotateX(1deg); }
+  .s1-screenshot img {
+    width: 100%;
+    display: block;
+    max-height: calc(100vh - 80px);
+    object-fit: cover;
+    object-position: top center;
+  }
+  .s1-stat-row {
+    display: flex;
+    gap: 28px;
+    margin-top: 16px;
+  }
+  .s1-stat h3 { font-size: 32px; font-weight: 800; color: var(--teal-light); }
+  .s1-stat p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* ── SLIDE 2: Problem ────────────────────────────────── */
+  .s2-bg { background: linear-gradient(160deg, #0f1f3d 0%, #1a1a2e 100%); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .problem-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0; height: 3px;
+    background: var(--danger);
+  }
+  .problem-icon { font-size: 28px; margin-bottom: 12px; }
+  .problem-card h4 { font-size: 15px; font-weight: 600; color: white; margin-bottom: 8px; }
+  .problem-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ── SLIDE 3: Opportunity ───────────��────────────────── */
+  .s3-bg { background: linear-gradient(135deg, #0d2844 0%, #0d3a3a 100%); }
+  .stat-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--teal-light);
+    line-height: 1;
+  }
+  .stat-card .unit { font-size: 14px; color: var(--teal-light); margin-bottom: 8px; }
+  .stat-card .label { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* ── SLIDE 4: Platform Overview ──────────────────────── */
+  .s4-bg { background: linear-gradient(160deg, #0f1f3d 0%, #0a2636 100%); }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .module-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px 16px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .module-card:hover {
+    background: rgba(13,148,136,0.1);
+    border-color: rgba(13,148,136,0.3);
+    transform: translateY(-2px);
+  }
+  .module-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .module-card h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .module-card p { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+  /* ── SLIDE 5–13: Screenshot Slides ──────────────────── */
+  .screenshot-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100%;
+    gap: 0;
+    height: 100%;
+    overflow: hidden;
+    align-items: center;
+  }
+  .ss-left {
+    padding: 32px 40px 32px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .ss-left .divider { display: none; }
+  .ss-left .slide-tag { margin-bottom: 8px; }
+  .ss-left p.lead { margin-top: 0; }
+  .ss-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 40px 30px 10px;
+    position: relative;
+    overflow: hidden;
+    max-height: 100vh;
+  }
+  .ss-image-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    width: 100%;
+    max-height: calc(100vh - 60px);
+  }
+  .ss-image-wrap img {
+    width: 100%;
+    display: block;
+    max-height: calc(100vh - 60px);
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.45;
+  }
+  .feature-list li .check {
+    width: 20px; height: 20px;
+    min-width: 20px;
+    background: rgba(13,148,136,0.2);
+    border: 1px solid rgba(13,148,136,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--teal-light);
+    margin-top: 1px;
+  }
+
+  /* ── SLIDE: Full-screen screenshot ──────────────────── */
+  .fullscreen-slide { height: 100%; position: relative; }
+  .fullscreen-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .fullscreen-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(15,31,61,0.92) 0%, rgba(15,31,61,0.4) 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+  }
+
+  /* ── SLIDE: Timeline ─────────────────────────────────── */
+  .timeline-slide {
+    background: linear-gradient(135deg, #0f1f3d 0%, #0d2a3a 100%);
+  }
+  .timeline {
+    margin-top: 36px;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 36px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--navy-mid));
+  }
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding-bottom: 28px;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 74px;
+    min-width: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .timeline-dot .circle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px rgba(13,148,136,0.2);
+  }
+  .timeline-dot .month { font-size: 10px; color: var(--teal-light); font-weight: 600; }
+  .timeline-content {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .timeline-content h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .timeline-content p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  /* ── SLIDE: Why EcoSys ───────────────────────────────── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .compare-col {
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .compare-col.bad {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.15);
+  }
+  .compare-col.good {
+    background: rgba(13,148,136,0.08);
+    border: 1px solid rgba(13,148,136,0.2);
+  }
+  .compare-col h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .compare-col.bad h4 { color: #f87171; }
+  .compare-col.good h4 { color: var(--teal-light); }
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.4;
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .x { color: #f87171; font-size: 16px; }
+  .v { color: var(--teal-light); font-size: 16px; }
+
+  /* ── SLIDE: CTA ──────────────────────────────────────── */
+  .cta-slide {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d3a3a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 80px;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .cta-slide::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-steps {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    justify-content: center;
+  }
+  .cta-step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 18px;
+    width: 190px;
+    text-align: center;
+  }
+  .cta-step .step-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 14px;
+  }
+  .cta-step h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .cta-step p { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .cta-contact {
+    margin-top: 20px;
+    padding: 16px 32px;
+    background: rgba(13,148,136,0.15);
+    border: 1px solid rgba(13,148,136,0.3);
+    border-radius: 12px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .cta-contact p { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .cta-contact strong { color: var(--teal-light); }
+
+  /* ── Slide backgrounds ───────────────────────────────── */
+  .bg-navy { background: linear-gradient(160deg, #0f1f3d 0%, #0a1a30 100%); }
+  .bg-dark-teal { background: linear-gradient(160deg, #0d2a3a 0%, #0a1f2f 100%); }
+  .bg-dark { background: linear-gradient(160deg, #0f1f3d 0%, #0d2030 100%); }
+
+  /* ── Utility ─────────────────────────────────────────── */
+  .mt-4 { margin-top: 16px; }
+  .mt-6 { margin-top: 24px; }
+  .mb-2 { margin-bottom: 8px; }
+  .flex { display: flex; }
+  .gap-3 { gap: 12px; }
+  .items-center { align-items: center; }
+  .text-sm { font-size: 13px; }
+  .text-muted { color: rgba(255,255,255,0.5); }
+  .font-bold { font-weight: 700; }
+
+  .s-highlight {
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* slide number indicator top-right */
+  .slide-num-badge {
+    position: absolute;
+    top: 24px; right: 32px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    font-weight: 500;
+    letter-spacing: 1px;
+    z-index: 50;
+  }
+
+  /* ── Impact metrics inside screenshots ──────────────── */
+  .metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(13,148,136,0.2);
+    border: 1px solid rgba(13,148,136,0.35);
+    border-radius: 24px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--teal-light);
+    font-weight: 600;
+    margin: 4px 4px 0 0;
+  }
+
+  /* ── Keyframes ───────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide.active .slide-tag { animation: fadeUp 0.4s 0.05s both; }
+  .slide.active .divider { animation: fadeUp 0.4s 0.1s both; }
+  .slide.active h1.deck-title,
+  .slide.active h2.slide-heading { animation: fadeUp 0.4s 0.12s both; }
+  .slide.active p.lead { animation: fadeUp 0.4s 0.2s both; }
+  .slide.active .s1-badges { animation: fadeUp 0.4s 0.3s both; }
+  .slide.active .s1-screenshot { animation: fadeUp 0.5s 0.15s both; }
+  .slide.active .problem-grid,
+  .slide.active .stat-showcase,
+  .slide.active .modules-grid,
+  .slide.active .compare-grid,
+  .slide.active .cta-steps { animation: fadeUp 0.4s 0.28s both; }
+  .slide.active .feature-list { animation: fadeUp 0.4s 0.3s both; }
+  .slide.active .timeline { animation: fadeUp 0.4s 0.25s both; }
+  .slide.active .ss-image-wrap { animation: fadeUp 0.5s 0.15s both; }
+
+  /* Responsive-ish: ensure no overflow on standard 1440 screens */
+  @media (max-height: 800px) {
+    .slide-inner { padding: 40px 60px; }
+    .s1-grid { padding: 40px 60px; }
+    h1.deck-title { font-size: 44px; }
+    h2.slide-heading { font-size: 32px; }
+    .stat-card .num { font-size: 32px; }
+    .modules-grid { grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .module-card { padding: 14px 12px; }
+    .ss-left { padding: 40px 30px 40px 60px; }
+    .cta-steps { gap: 12px; }
+    .cta-step { width: 170px; padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 1 — TITLE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide s1-bg active" data-index="0">
+    <span class="slide-num-badge">01 / 15</span>
+    <div class="s1-grid">
+      <div class="s1-left">
+        <!-- Combined NMB + EcoSys brand row -->
+        <div class="s1-brand-row">
+          <img src="ec-doe-logo.jpg" alt="Eastern Cape Department of Education" class="s1-nmb-crest">
+          <div class="s1-brand-sep"></div>
+          <div class="s1-logo-icon">E</div>
+          <div>
+            <div class="s1-logo-text">EcoSys</div>
+            <div class="s1-logo-sub">Infrastructure Oversight Platform</div>
+          </div>
+        </div>
+        <div class="slide-tag">Purpose-Built for Provincial Government</div>
+        <h1 class="deck-title">The PMO Operating System for <span class="s-highlight">Eastern Cape Department of Education</span></h1>
+        <p class="lead">AI-powered programme and portfolio management — built for departments, municipalities, and provinces delivering infrastructure at scale.</p>
+        <div class="s1-badges">
+          <span class="badge badge-teal">🏛️ PFMA Compliant</span>
+          <span class="badge badge-teal">📋 IDMS Aligned</span>
+          <span class="badge badge-gold">🤖 AI-Powered</span>
+          <span class="badge badge-white">P3M3 Maturity</span>
+          <span class="badge badge-white">GIS Mapping</span>
+        </div>
+      </div>
+      <div class="s1-screenshot">
+        <img src="screenshots/01_pmo_dashboard.png" alt="PMO Dashboard">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 2 — THE CHALLENGE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide s2-bg" data-index="1">
+    <span class="slide-num-badge">02 / 15</span>
+    <div class="slide-inner">
+      <div class="slide-tag">The Challenge</div>
+      <div class="divider"></div>
+      <h2 class="slide-heading">Government Departments Face<br>a <span class="s-highlight">Delivery Crisis</span></h2>
+      <p class="lead" style="max-width:720px">Without a structured PMO, departments managing thousands of infrastructure assets and billions in budgets operate without real visibility — leading to costly failures.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">🧩</div>
+          <h4>Fragmented Implementation</h4>
+          <p>Infrastructure, ICT, ECD, curriculum and finance units operate in silos with no unified view of programme status.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔍</div>
+          <h4>No Infrastructure Baseline</h4>
+          <p>Without a systematic condition assessment of every school and facility, budget prioritisation is guesswork, not evidence.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">⏱️</div>
+          <h4>Chronic Delivery Delays</h4>
+          <p>Projects miss milestones with no automated alerts. By the time issues surface they've become audit findings.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💸</div>
+          <h4>Irregular Expenditure Risk</h4>
+          <p>Variation orders, contractor claims and cost overruns flow unchecked against PFMA and SCM requirements.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📊</div>
+          <h4>Weak Oversight Reporting</h4>
+          <p>AGSA, Legislature and National Treasury demand real-time evidence. Manual reports are always outdated.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🏗️</div>
+          <h4>Poor Planning Integration</h4>
+          <p>APP, AOP, budgets, and delivery run on separate systems. No single source of truth for programme performance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 3 — THE OPPORTUNITY
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide s3-bg" data-index="2">
+    <span class="slide-num-badge">03 / 15</span>
+    <div class="slide-inner">
+      <div class="slide-tag">Strategic Context — Eastern Cape Department of Education</div>
+      <div class="divider"></div>
+      <h2 class="slide-heading">The Scale Demands a <span class="s-highlight">Structured Response</span></h2>
+      <p class="lead">The ECDoE operates one of South Africa's largest education systems. The National Budget 2026 mandates stronger state capability and accelerated infrastructure delivery.</p>
+      <div class="stat-showcase">
+        <div class="stat-card">
+          <div class="num">5 000<span style="font-size:22px">+</span></div>
+          <div class="unit">Schools</div>
+          <div class="label">Across Eastern Cape requiring condition assessment</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">12</div>
+          <div class="unit">Districts</div>
+          <div class="label">Education districts with decentralised delivery</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">R1.07<span style="font-size:22px">T</span></div>
+          <div class="unit">Investment</div>
+          <div class="label">National infrastructure pipeline over medium term</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">7</div>
+          <div class="unit">Key Risk Areas</div>
+          <div class="label">Infrastructure, ICT, ECD, Curriculum, Safety, ERP, ESTP</div>
+        </div>
+      </div>
+      <div style="margin-top:32px; padding: 20px 28px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 12px; max-width: 800px;">
+        <p class="text-sm" style="color: rgba(255,255,255,0.7); line-height: 1.6;">
+          <span class="gold" style="font-weight:700">Provincial PMO Diagnostic Assessment (2025):</span>
+          "Strong PMO capability is essential to improve project governance, coordination, monitoring, and implementation across departments." — Eastern Cape Provincial Government
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 4 — PLATFORM OVERVIEW
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark" data-index="3">
+    <span class="slide-num-badge">04 / 15</span>
+    <div class="slide-inner">
+      <div class="slide-tag">The Solution</div>
+      <div class="divider"></div>
+      <h2 class="slide-heading">One Platform. Every<br>PMO Capability You Need.</h2>
+      <p class="lead">GPT-2026 is a purpose-built government PMO platform that integrates AI-powered analysis with real-time programme dashboards, GIS mapping, risk governance, and regulatory compliance.</p>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="icon">📊</div>
+          <h4>PMO Dashboard</h4>
+          <p>Unified command centre with live KPIs, budget burn, SPI/CPI and risk heat maps</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🏗️</div>
+          <h4>Programme Portfolio</h4>
+          <p>Manage all strategic programmes from Infrastructure Assessment to Digital Transformation</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🗺️</div>
+          <h4>GIS School Map</h4>
+          <p>Live interactive map showing condition grading (A–E) of every school facility</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">⚠️</div>
+          <h4>Risk Register</h4>
+          <p>Automated risk identification, scoring and escalation across all projects</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">💰</div>
+          <h4>Budget Intelligence</h4>
+          <p>Real-time budget utilisation, cost norm validation and irregular expenditure alerts</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🏛️</div>
+          <h4>Governance & Charter</h4>
+          <p>PMO Charter management, org structure, gate reviews and delegation thresholds</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">📈</div>
+          <h4>P3M3 Maturity</h4>
+          <p>Structured assessment across 7 project management topics with trend analysis</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🤝</div>
+          <h4>Stakeholder Mgmt</h4>
+          <p>Power-Interest matrix, communication plans and interaction logs</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🎯</div>
+          <h4>Outcome Monitoring</h4>
+          <p>APP-aligned indicators, measurements and project-to-outcome linkages for M&E</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">📋</div>
+          <h4>Asset Register</h4>
+          <p>Facility inventory with condition grades, maintenance schedules and capital plans</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">🔬</div>
+          <h4>AI Document Analysis</h4>
+          <p>Claude AI extracts data from project documents, validates CIDB cost norms automatically</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">📑</div>
+          <h4>Executive Reports</h4>
+          <p>One-click AGSA-ready reports, Legislature briefings and National Treasury submissions</p>
+        </div>
+        <div class="module-card">
+          <div class="icon">📁</div>
+          <h4>Document Management</h4>
+          <p>Centralised document storage, version control, automated ingestion and intelligent search across all project files</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 5 — UNIFIED COMMAND CENTRE (Dashboard)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-navy" data-index="4">
+    <span class="slide-num-badge">05 / 15</span>
+    <div class="screenshot-slide">
+      <div class="ss-left">
+        <div class="slide-tag">Feature 01 — Unified Command Centre</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Real-Time PMO<br>Dashboard</h2>
+        <p class="lead" style="font-size:14px">Your HOD and PMO Director see the complete programme picture the moment they log in — no waiting for reports, no manual compilation.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Live KPIs: total projects, budget utilisation, SPI, CPI, at-risk count</li>
+          <li><span class="check">✓</span>Budget by programme with drill-down charts</li>
+          <li><span class="check">✓</span>Status distribution across portfolio (Planning → Construction → Complete)</li>
+          <li><span class="check">✓</span>GIS school location map with condition colour coding</li>
+          <li><span class="check">✓</span>Pending gate approvals and variation order alerts</li>
+          <li><span class="check">✓</span>Real-time activity feed with user accountability trail</li>
+        </ul>
+        <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="metric-pill">31 Active Projects</span>
+          <span class="metric-pill">2.6% Budget Variance</span>
+          <span class="metric-pill">SPI 0.70</span>
+        </div>
+      </div>
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%);">
+        <div class="ss-image-wrap">
+          <img src="screenshots/01_pmo_dashboard.png" alt="PMO Dashboard">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 6 — INFRASTRUCTURE ASSESSMENT (MAP)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark-teal" data-index="5">
+    <span class="slide-num-badge">06 / 15</span>
+    <div class="fullscreen-slide">
+      <img src="screenshots/08_pmo_map.png" alt="GIS Map" style="object-fit: cover; width:100%; height:100%;">
+      <div class="fullscreen-overlay">
+        <div class="slide-tag">Feature 02 — Priority #1 Project</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Schools<br><span class="s-highlight">Conditional Assessment</span></h2>
+        <p class="lead" style="font-size:16px; max-width:500px">The single most critical first PMO project — a live GIS map of every school facility graded A through E.</p>
+        <ul class="feature-list" style="max-width:480px; margin-top:20px">
+          <li><span class="check">✓</span>Interactive map of all 5 000+ schools across 12 districts</li>
+          <li><span class="check">✓</span>Condition grades: A (Good) → E (Critical) colour-coded pins</li>
+          <li><span class="check">✓</span>Filter by district, condition, phase, and facility type</li>
+          <li><span class="check">✓</span>Direct input into 10-year infrastructure master plan</li>
+          <li><span class="check">✓</span>EIG funding prioritisation based on condition data</li>
+        </ul>
+        <div style="margin-top:20px;">
+          <span class="badge badge-teal">75 of 75 mapped</span>
+          <span class="badge badge-gold" style="margin-left:8px">Grade E = immediate action</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 7 — ASSET REGISTER
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-navy" data-index="6">
+    <span class="slide-num-badge">07 / 15</span>
+    <div class="screenshot-slide">
+      <div class="ss-left">
+        <div class="slide-tag">Feature 03 — Infrastructure Asset Register</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Every School Facility<br>Tracked &amp; Graded</h2>
+        <p class="lead" style="font-size:14px">A centralised asset register replaces spreadsheets and site visit reports with a live, queryable database of every facility across the province.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Classrooms, sanitation, water, electricity, ICT, laboratories, hostels</li>
+          <li><span class="check">✓</span>Safety compliance status and maintenance backlog per facility</li>
+          <li><span class="check">✓</span>Historical condition trend tracking</li>
+          <li><span class="check">✓</span>Automatic escalation for Grade D/E facilities</li>
+          <li><span class="check">✓</span>Capital expenditure planning linked to asset condition</li>
+        </ul>
+        <div style="margin-top:20px;">
+          <p class="text-sm text-muted">Feeds directly into the 10-year infrastructure master plan and EIG funding submissions.</p>
+        </div>
+      </div>
+      <div class="ss-right" style="background: linear-gradient(135deg, #0f1f3d 0%, #0a1a30 100%);">
+        <div class="ss-image-wrap">
+          <img src="screenshots/09_pmo_assets.png" alt="Asset Register">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 8 — PROGRAMME PORTFOLIO
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark" data-index="7">
+    <span class="slide-num-badge">08 / 15</span>
+    <div class="screenshot-slide" style="grid-template-columns: 1fr 1fr;">
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%); padding: 30px 10px 30px 40px;">
+        <div class="ss-image-wrap">
+          <img src="screenshots/02_pmo_programmes.png" alt="Programmes">
+        </div>
+      </div>
+      <div class="ss-left" style="padding: 36px 64px 36px 40px;">
+        <div class="slide-tag">Feature 04 — Strategic Programme Management</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">All Strategic Programmes<br>In One View</h2>
+        <p class="lead" style="font-size:14px">From Infrastructure Assessment to Digital Transformation — every ECDoE strategic programme managed with portfolio-level visibility.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Priority-grouped (P1 = Infrastructure Assessment, P2 = Digital, P3+)</li>
+          <li><span class="check">✓</span>Budget utilisation bars and health dot indicators per programme</li>
+          <li><span class="check">✓</span>ECD Expansion, School Rationalisation, ESTP, School Safety tracked</li>
+          <li><span class="check">✓</span>Drill-down to individual project level</li>
+          <li><span class="check">✓</span>Status filters: Active, Planning, On Hold, Complete</li>
+        </ul>
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="metric-pill">18 Programmes</span>
+          <span class="metric-pill">R19.4B Portfolio</span>
+          <span class="metric-pill">11 Districts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 9 — RISK & GOVERNANCE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-navy" data-index="8">
+    <span class="slide-num-badge">09 / 15</span>
+    <div class="screenshot-slide">
+      <div class="ss-left">
+        <div class="slide-tag">Feature 05 — Risk &amp; Governance</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Proactive Risk<br>Management &amp; <span class="s-highlight">Governance</span></h2>
+        <p class="lead" style="font-size:14px">The platform automatically flags risks before they become audit findings, with a full governance framework aligned to PFMA and IDMS.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Risk register with Low/Medium/High/Critical classification</li>
+          <li><span class="check">✓</span>Automated deviation detection for cost and timeline variances</li>
+          <li><span class="check">✓</span>SCM compliance checks on variation orders with delegation thresholds</li>
+          <li><span class="check">✓</span>Gate review workflows with digital approvals</li>
+          <li><span class="check">✓</span>PMO Charter, governance structure and reporting lines</li>
+          <li><span class="check">✓</span>Full audit trail for AGSA compliance</li>
+        </ul>
+        <div style="margin-top:16px;">
+          <p class="text-sm" style="color: rgba(255,255,255,0.5);">PFMA Section 38 &amp; 76 aligned. IDMS gateway compliant. SCM delegation controls enforced automatically.</p>
+        </div>
+      </div>
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%);">
+        <div class="ss-image-wrap">
+          <img src="screenshots/04_pmo_risks.png" alt="Risk Register">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 10 — BUDGET MONITORING
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark" data-index="9">
+    <span class="slide-num-badge">10 / 15</span>
+    <div class="screenshot-slide" style="grid-template-columns: 1fr 1fr;">
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%); padding: 30px 10px 30px 40px;">
+        <div class="ss-image-wrap">
+          <img src="screenshots/05_pmo_budget.png" alt="Budget Monitor">
+        </div>
+      </div>
+      <div class="ss-left" style="padding: 36px 64px 36px 40px;">
+        <div class="slide-tag">Feature 06 — Budget Intelligence</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Real-Time Budget<br>Visibility &amp; Control</h2>
+        <p class="lead" style="font-size:14px">Every rand tracked against programme budgets. Cost overruns are caught early with AI-validated CIDB cost norms.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Budget utilisation per programme with spent vs remaining visualisation</li>
+          <li><span class="check">✓</span>AI cost norm validation against CIDB construction benchmarks</li>
+          <li><span class="check">✓</span>Automatic irregular expenditure flagging and alert generation</li>
+          <li><span class="check">✓</span>Contractor payment certificate tracking (Draft → Certified → Paid)</li>
+          <li><span class="check">✓</span>EIG, MIG, INEP and RBIG grant tracking with project linkage</li>
+        </ul>
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="metric-pill">CIDB Validated</span>
+          <span class="metric-pill">National Treasury Aligned</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 11 — STAKEHOLDER & OUTCOME
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-navy" data-index="10">
+    <span class="slide-num-badge">11 / 15</span>
+    <div class="screenshot-slide">
+      <div class="ss-left">
+        <div class="slide-tag">Feature 07 — Stakeholder &amp; Outcome Management</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">From Stakeholders<br>to <span class="s-highlight">Measured Outcomes</span></h2>
+        <p class="lead" style="font-size:14px">Close the loop between planning, implementation and evidence — for Legislature, AGSA, and DBE oversight requirements.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Power-Interest matrix to map and prioritise every stakeholder</li>
+          <li><span class="check">✓</span>Structured communication plans with overdue tracking</li>
+          <li><span class="check">✓</span>APP-aligned outcome indicators with measurement tracking</li>
+          <li><span class="check">✓</span>Project-to-outcome linkages for M&amp;E reporting</li>
+          <li><span class="check">✓</span>KPIs mapped to NDP 2030 and provincial strategic goals</li>
+        </ul>
+        <div style="margin-top:16px;">
+          <p class="text-sm text-muted">Designed to satisfy Legislature, AGSA, National Treasury and DBE oversight demands in a single platform.</p>
+        </div>
+      </div>
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%);">
+        <div class="ss-image-wrap">
+          <img src="screenshots/10_pmo_stakeholders.png" alt="Stakeholders">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 12 — P3M3 MATURITY
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark-teal" data-index="11">
+    <span class="slide-num-badge">12 / 15</span>
+    <div class="screenshot-slide" style="grid-template-columns: 1fr 1fr;">
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%); padding: 30px 10px 30px 40px;">
+        <div class="ss-image-wrap">
+          <img src="screenshots/07_pmo_maturity.png" alt="P3M3 Maturity">
+        </div>
+      </div>
+      <div class="ss-left" style="padding: 36px 64px 36px 40px;">
+        <div class="slide-tag">Feature 08 — P3M3 Maturity Assessment</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Measure &amp; Grow<br>PMO Capability</h2>
+        <p class="lead" style="font-size:14px">Using the 3PM framework required by the EC Provincial PMO Diagnostic Assessment (2025), departments can measure and improve maturity continuously.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>P3M3 assessment across 7 project management topics</li>
+          <li><span class="check">✓</span>Maturity levels: Repeatable → Defined → Managed → Optimised</li>
+          <li><span class="check">✓</span>Historical trend analysis from Baseline Assessment onwards</li>
+          <li><span class="check">✓</span>Topic-specific insights and quick wins recommendations</li>
+          <li><span class="check">✓</span>Assessment history for Provincial PMO diagnostic submissions</li>
+        </ul>
+        <div style="margin-top:16px; display:flex; gap:8px;">
+          <span class="metric-pill">Level 4: Managed</span>
+          <span class="metric-pill">Score 3.5 / 5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 13 — GOVERNANCE CHARTER
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide bg-navy" data-index="12">
+    <span class="slide-num-badge">13 / 15</span>
+    <div class="screenshot-slide">
+      <div class="ss-left">
+        <div class="slide-tag">Feature 09 — PMO Charter &amp; Org Structure</div>
+        <div class="divider"></div>
+        <h2 class="slide-heading">Institutional PMO<br><span class="s-highlight">Governance Framework</span></h2>
+        <p class="lead" style="font-size:14px">The platform formalises and enforces the PMO governance structure aligned to the proposed ECDoE PMO organisational design.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span>Digital PMO Charter with mandate, vision, mission and objectives</li>
+          <li><span class="check">✓</span>Org chart: Head PMO → Programme Mgmt, Infrastructure, ICT, M&amp;E, Support</li>
+          <li><span class="check">✓</span>Role-based access: PM, Director, HOD, Accounting Officer levels</li>
+          <li><span class="check">✓</span>Gate review decision workflows with digital sign-offs</li>
+          <li><span class="check">✓</span>Charter versioning and governance health monitoring</li>
+        </ul>
+        <div style="margin-top:16px;">
+          <p class="text-sm text-muted">Reporting line directly to DDG Corporate Management, as recommended in the ECDoE PMO brief.</p>
+        </div>
+      </div>
+      <div class="ss-right" style="background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2f 100%);">
+        <div class="ss-image-wrap">
+          <img src="screenshots/06_pmo_governance.png" alt="Governance">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 14 — IMPLEMENTATION TIMELINE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide timeline-slide" data-index="13">
+    <span class="slide-num-badge">14 / 15</span>
+    <div class="slide-inner" style="padding: 50px 80px;">
+      <div class="slide-tag">Implementation Plan — Aligned to ECDoE PMO Brief</div>
+      <div class="divider"></div>
+      <h2 class="slide-heading">Operational in <span class="s-highlight">6 Months</span></h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px;">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">1</div>
+              <div class="month">Month 1</div>
+            </div>
+            <div class="timeline-content">
+              <h4>HOD Approval &amp; PMO Charter</h4>
+              <p>Platform onboarding, mandate formalisation, governance model configured in GPT-2026</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">2</div>
+              <div class="month">Month 2</div>
+            </div>
+            <div class="timeline-content">
+              <h4>Core Team Onboarding</h4>
+              <p>PMO Director, Infrastructure PM, Digital PM, M&amp;E Specialist, Data Analyst — all roles configured with RBAC</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">3</div>
+              <div class="month">Month 3</div>
+            </div>
+            <div class="timeline-content">
+              <h4>PRINCE2 / PMBOK Methodology</h4>
+              <p>Project methodology templates loaded, SCM compliance rules configured, cost norms calibrated</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">4</div>
+              <div class="month">Month 4</div>
+            </div>
+            <div class="timeline-content">
+              <h4>Infrastructure Assessment Launch</h4>
+              <p>GIS map live with all 5 000+ schools, condition assessment workflow deployed, asset register populated</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">5</div>
+              <div class="month">Month 5</div>
+            </div>
+            <div class="timeline-content">
+              <h4>Digital Programmes Integration</h4>
+              <p>E-Learning, ECD Expansion, EMIS, ESTP programmes loaded with full monitoring dashboards</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">
+              <div class="circle">6</div>
+              <div class="month">Month 6</div>
+            </div>
+            <div class="timeline-content">
+              <h4>Full PMO Operation</h4>
+              <p>Complete portfolio management, executive dashboards, AGSA-ready reporting, P3M3 baseline assessment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 15 — CALL TO ACTION
+  ══════════════════════════════════════════════════════════ -->
+  <div class="slide" data-index="14">
+    <span class="slide-num-badge">15 / 15</span>
+    <div style="position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:900px; height:900px; background: radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 65%); pointer-events:none;"></div>
+    <div class="cta-slide">
+      <div class="slide-tag">Next Steps</div>
+      <div class="divider" style="margin: 0 auto 16px;"></div>
+      <h2 class="slide-heading" style="font-size: clamp(24px, 3vw, 40px); margin-bottom: 12px;">Ready to Establish Your<br><span class="s-highlight">PMO in 6 Months?</span></h2>
+      <p class="lead" style="margin: 0 auto; max-width: 620px;">The establishment of a PMO is no longer optional — it is a strategic imperative. EcoSys puts institutional capability in place from day one.</p>
+      <div class="cta-steps">
+        <div class="cta-step">
+          <div class="step-num">1</div>
+          <h4>Live Demo</h4>
+          <p>30-minute walkthrough of the full platform with your team</p>
+        </div>
+        <div class="cta-step">
+          <div class="step-num">2</div>
+          <h4>Discovery Workshop</h4>
+          <p>Map your current programmes, risks and reporting needs</p>
+        </div>
+        <div class="cta-step">
+          <div class="step-num">3</div>
+          <h4>Implementation Plan</h4>
+          <p>Tailored 6-month rollout plan aligned to your PMO brief</p>
+        </div>
+        <div class="cta-step">
+          <div class="step-num">4</div>
+          <h4>Go Live</h4>
+          <p>PMO operational with your team trained and supported</p>
+        </div>
+      </div>
+      <div class="cta-contact">
+        <div>
+          <p style="font-size:11px; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.4); margin-bottom:4px;">Platform</p>
+          <p><strong>EcoSys</strong> — Infrastructure Oversight Platform</p>
+        </div>
+        <div>
+          <p style="font-size:11px; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.4); margin-bottom:4px;">Purpose-built for</p>
+          <p>Government Departments &amp; Municipalities</p>
+        </div>
+        <div>
+          <p style="font-size:11px; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.4); margin-bottom:4px;">Compliance</p>
+          <p>PFMA · IDMS · NDP 2030 · MFMA · CIDB</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav class="nav" id="navBar">
+  <button id="btnPrev" onclick="navigate(-1)" title="Previous (←)">‹</button>
+  <div class="progress-dots" id="dots"></div>
+  <span class="slide-counter" id="counter">1 / 15</span>
+  <button id="btnNext" onclick="navigate(1)" title="Next (→)">›</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total) return;
+    const prev = current;
+    slides[prev].classList.remove('active');
+    slides[prev].classList.add('exit-left');
+    setTimeout(() => slides[prev].classList.remove('exit-left'), 500);
+    current = idx;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+    document.getElementById('btnPrev').disabled = current === 0;
+    document.getElementById('btnNext').disabled = current === total - 1;
+  }
+
+  function navigate(dir) { goTo(current + dir); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); navigate(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(total - 1);
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+  });
+
+  // Init
+  document.getElementById('btnPrev').disabled = true;
+</script>
+</body>
+</html>
