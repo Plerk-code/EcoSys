@@ -675,6 +675,14 @@
   .slide.active .timeline { animation: fadeUp 0.4s 0.25s both; }
   .slide.active .ss-image-wrap { animation: fadeUp 0.5s 0.15s both; }
 
+  /* Timeline 2-col grid (implementation slide) */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 28px;
+  }
+
   /* Responsive-ish: ensure no overflow on standard 1440 screens */
   @media (max-height: 800px) {
     .slide-inner { padding: 40px 60px; }
@@ -687,6 +695,156 @@
     .ss-left { padding: 40px 30px 40px 60px; }
     .cta-steps { gap: 12px; }
     .cta-step { width: 170px; padding: 20px 16px; }
+  }
+
+  /* ── TABLET ──────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .slide-inner { padding: 40px 40px; }
+    .s1-grid { padding: 30px 40px; gap: 24px; }
+    .ss-left { padding: 24px 24px 24px 40px; }
+    .ss-right { padding: 24px 24px 24px 10px; }
+    .problem-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .modules-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cta-slide { padding: 28px 40px; }
+    .cta-steps { flex-wrap: wrap; }
+    .cta-step { width: 160px; }
+  }
+
+  /* ── MOBILE ──────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    html, body { overflow: auto; }
+
+    .slide {
+      position: relative;
+      overflow: auto;
+      min-height: 100vh;
+      height: auto;
+    }
+    .slide:not(.active) {
+      display: none;
+    }
+
+    .deck { overflow: auto; height: auto; min-height: 100vh; }
+
+    .slide-inner { padding: 24px 20px 80px; }
+
+    /* Title slide */
+    .s1-grid {
+      grid-template-columns: 1fr;
+      padding: 24px 20px 80px;
+      height: auto;
+      min-height: 100vh;
+    }
+    .s1-screenshot {
+      transform: none;
+      max-height: 300px;
+    }
+    .s1-screenshot:hover { transform: none; }
+    .s1-screenshot img { max-height: 300px; }
+    .s1-brand-row { padding: 8px 12px; gap: 10px; }
+    .s1-nmb-crest { height: 36px; }
+    .s1-stat-row { flex-wrap: wrap; gap: 16px; }
+    .s1-stat h3 { font-size: 24px; }
+    .s1-badges { gap: 6px; }
+    .badge { font-size: 11px; padding: 4px 10px; }
+
+    /* Headings */
+    h1.deck-title { font-size: 24px; }
+    h2.slide-heading { font-size: 22px; margin-bottom: 12px; }
+    .ss-left h2.slide-heading { font-size: 18px; }
+    p.lead { font-size: 13px; }
+
+    /* Problem grid */
+    .problem-grid { grid-template-columns: 1fr; gap: 12px; }
+    .problem-card { padding: 16px; }
+
+    /* Stats */
+    .stat-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 16px; }
+    .stat-card .num { font-size: 28px; }
+
+    /* Modules grid */
+    .modules-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .module-card { padding: 12px 10px; }
+    .module-card h4 { font-size: 12px; }
+    .module-card p { font-size: 11px; }
+
+    /* Screenshot slides — stack vertically */
+    .screenshot-slide {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto;
+      height: auto;
+      min-height: 100vh;
+    }
+    .ss-left {
+      padding: 24px 20px 12px;
+      order: 1;
+    }
+    .ss-right {
+      padding: 12px 20px 80px;
+      order: 2;
+      max-height: none;
+    }
+    .ss-image-wrap {
+      max-height: 50vh;
+    }
+    .ss-image-wrap img {
+      max-height: 50vh;
+    }
+    .feature-list li { font-size: 12px; }
+
+    /* Compare grid */
+    .compare-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .compare-col { padding: 20px; }
+
+    /* Timeline */
+    .timeline-grid { grid-template-columns: 1fr; gap: 20px; }
+    .timeline { gap: 12px; margin-top: 16px; }
+    .timeline-content { padding: 12px 14px; }
+
+    /* CTA */
+    .cta-slide { padding: 24px 20px 80px; }
+    .cta-steps {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta-step { width: 100%; max-width: 320px; }
+    .cta-contact { padding: 14px 24px; font-size: 14px; }
+
+    /* Nav — bigger touch targets */
+    .nav {
+      bottom: 12px;
+      padding: 8px 14px;
+      gap: 8px;
+      border-radius: 30px;
+    }
+    .nav button { width: 40px; height: 40px; font-size: 20px; }
+    .slide-counter { font-size: 12px; min-width: 60px; }
+    .progress-dots { display: none; }
+    .slide-num-badge { font-size: 10px; top: 12px; right: 12px; padding: 4px 8px; }
+
+    /* Inline grid overrides on individual slides */
+    div[style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* ── SMALL MOBILE ────────────────────────────────────── */
+  @media (max-width: 420px) {
+    .slide-inner { padding: 16px 14px 80px; }
+    .s1-grid { padding: 16px 14px 80px; }
+    h1.deck-title { font-size: 20px; }
+    h2.slide-heading { font-size: 19px; }
+    .modules-grid { grid-template-columns: 1fr 1fr; }
+    .stat-row { grid-template-columns: 1fr; }
+    .ss-left { padding: 16px 14px 8px; }
+    .ss-right { padding: 8px 14px 80px; }
+    .cta-step { max-width: 100%; }
   }
 </style>
 </head>
@@ -1179,11 +1337,11 @@
   ══════════════════════════════════════════════════════════ -->
   <div class="slide timeline-slide" data-index="13">
     <span class="slide-num-badge">14 / 15</span>
-    <div class="slide-inner" style="padding: 50px 80px;">
+    <div class="slide-inner">
       <div class="slide-tag">Implementation Plan — Aligned to ECDoE PMO Brief</div>
       <div class="divider"></div>
       <h2 class="slide-heading">Operational in <span class="s-highlight">6 Months</span></h2>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px;">
+      <div class="timeline-grid">
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-dot">
