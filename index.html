@@ -688,6 +688,196 @@
     .cta-steps { gap: 12px; }
     .cta-step { width: 170px; padding: 20px 16px; }
   }
+
+  /* ── Mobile ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    html, body { overflow: hidden; }
+
+    .slide {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide-inner {
+      padding: 24px 20px 100px;
+      min-height: 100vh;
+      height: auto;
+      justify-content: flex-start;
+      padding-top: 56px;
+    }
+
+    .slide-num-badge { top: 14px; right: 16px; font-size: 10px; }
+
+    /* Nav bar */
+    .nav {
+      bottom: 16px;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    .nav button { width: 40px; height: 40px; font-size: 22px; }
+    .progress-dots { display: none; }
+    .slide-counter { font-size: 12px; min-width: 60px; }
+
+    /* Typography */
+    h1.deck-title { font-size: 24px !important; }
+    h2.slide-heading { font-size: 22px !important; line-height: 1.25; margin-bottom: 12px; }
+    .ss-left h2.slide-heading { font-size: 20px !important; }
+    .slide-tag { font-size: 10px; letter-spacing: 2px; }
+    p.lead { font-size: 13px !important; }
+    .divider { width: 40px; height: 3px; margin-bottom: 16px; }
+
+    /* SLIDE 1 — Title */
+    .s1-grid {
+      grid-template-columns: 1fr;
+      padding: 56px 20px 100px;
+      gap: 24px;
+    }
+    .s1-brand-row { padding: 8px 12px; gap: 10px; }
+    .s1-nmb-crest { height: 36px; }
+    .s1-logo-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 6px; }
+    .s1-logo-text { font-size: 14px; }
+    .s1-logo-sub { font-size: 10px; }
+    .s1-screenshot {
+      transform: none;
+      max-height: none;
+    }
+    .s1-screenshot:hover { transform: none; }
+    .s1-screenshot img { max-height: none; }
+    .s1-stat-row { gap: 16px; flex-wrap: wrap; }
+    .s1-stat h3 { font-size: 24px; }
+    .s1-badges { gap: 6px; }
+    .badge { font-size: 11px; padding: 5px 10px; }
+
+    /* SLIDE 2 — Problem grid */
+    .problem-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .problem-card { padding: 16px; }
+    .problem-icon { font-size: 22px; margin-bottom: 8px; }
+    .problem-card h4 { font-size: 14px; }
+    .problem-card p { font-size: 12px; }
+
+    /* SLIDE 3 — Stats */
+    .stat-showcase {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .stat-card { padding: 16px 12px; }
+    .stat-card .num { font-size: 28px; }
+    .stat-card .unit { font-size: 12px; }
+    .stat-card .label { font-size: 11px; }
+
+    /* SLIDE 4 — Modules */
+    .modules-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .module-card { padding: 14px 12px; }
+    .module-card .icon { font-size: 20px; margin-bottom: 6px; }
+    .module-card h4 { font-size: 13px; }
+    .module-card p { font-size: 11px; }
+
+    /* Screenshot slides (5–13) — stack vertically */
+    .screenshot-slide {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto;
+      height: auto;
+      min-height: 100vh;
+    }
+    .ss-left {
+      padding: 56px 20px 16px !important;
+      order: 1;
+    }
+    .ss-right {
+      padding: 0 20px 100px !important;
+      order: 2;
+      max-height: none;
+    }
+    .ss-image-wrap {
+      max-height: none;
+      border-radius: 8px;
+    }
+    .ss-image-wrap img { max-height: none; }
+
+    .feature-list { gap: 6px; margin-top: 10px; }
+    .feature-list li { font-size: 12px; gap: 8px; }
+    .feature-list li .check {
+      width: 18px; height: 18px; min-width: 18px;
+      font-size: 10px;
+    }
+    .metric-pill { font-size: 11px; padding: 4px 10px; }
+
+    /* Fullscreen slide (GIS map) */
+    .fullscreen-slide { height: auto; min-height: 100vh; }
+    .fullscreen-slide > img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+    .fullscreen-overlay {
+      position: relative;
+      background: rgba(15,31,61,0.92);
+      padding: 56px 20px 100px;
+    }
+
+    /* Timeline */
+    .slide.timeline-slide .slide-inner { padding: 56px 20px 100px !important; }
+    .slide.timeline-slide .slide-inner > div {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+    .timeline::before { left: 20px; }
+    .timeline-item { gap: 14px; padding-bottom: 20px; }
+    .timeline-dot { width: 40px; min-width: 40px; }
+    .timeline-dot .circle { width: 28px; height: 28px; font-size: 12px; }
+    .timeline-dot .month { font-size: 9px; }
+    .timeline-content { padding: 12px 14px; }
+    .timeline-content h4 { font-size: 13px; }
+    .timeline-content p { font-size: 11px; }
+
+    /* Compare grid (Why EcoSys) */
+    .compare-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .compare-col { padding: 20px; }
+    .compare-col h4 { font-size: 14px; }
+    .compare-item { font-size: 12px; }
+
+    /* CTA slide */
+    .cta-slide { padding: 56px 20px 100px !important; }
+    .cta-steps {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta-step { width: 100%; max-width: 280px; padding: 16px; }
+    .cta-step .step-num { width: 32px; height: 32px; font-size: 15px; margin-bottom: 10px; }
+    .cta-step h4 { font-size: 13px; }
+    .cta-step p { font-size: 11px; }
+    .cta-contact {
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .cta-contact p { font-size: 12px; }
+  }
+
+  /* ── Small phones (iPhone SE etc.) ─────────────────── */
+  @media (max-width: 380px) {
+    h1.deck-title { font-size: 20px !important; }
+    h2.slide-heading { font-size: 19px !important; }
+    .stat-showcase { grid-template-columns: 1fr; }
+    .modules-grid { grid-template-columns: 1fr; }
+    .s1-brand-row { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
